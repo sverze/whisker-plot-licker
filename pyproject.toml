@@ -35,7 +35,7 @@ keywords = [
 ]
 
 dependencies = [
-    "opencv-python>=4.12.0.88",
+    "opencv-python-headless>=4.12.0.88",
     "pillow>=10.4.0",
     "numpy>=2.1.0",
     "requests==2.31.0",
