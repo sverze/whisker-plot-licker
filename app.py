@@ -130,7 +130,7 @@ def file_upload_section():
         
         col1, col2 = st.columns([2, 1])
         with col1:
-            st.image(image, caption="Uploaded Chart", use_column_width=True)
+            st.image(image, caption="Uploaded Chart", use_container_width=True)
         
         with col2:
             st.write("**Image Info:**")
@@ -497,7 +497,7 @@ def display_debug_images(results):
                 # Grayscale image
                 pil_image = Image.fromarray(image)
             
-            st.image(pil_image, use_column_width=True, caption=f"{name}.png")
+            st.image(pil_image, use_container_width=True, caption=f"{name}.png")
 
 
 def main():

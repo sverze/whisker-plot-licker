@@ -28,6 +28,26 @@ Works best with:
 
 ## 🛠️ Installation
 
+### Recommended: UV (Fast & Modern)
+
+1. **Install UV**:
+```bash
+# macOS/Linux
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# Windows
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+2. **Clone and setup**:
+```bash
+git clone <repository-url>
+cd whisker-plot-licker
+uv sync  # Creates venv and installs all dependencies
+```
+
+### Alternative: Traditional Setup
+
 1. **Clone the repository**:
 ```bash
 git clone <repository-url>
@@ -49,23 +69,23 @@ pip install -r requirements.txt
 
 ### 1. Run the Streamlit Demo
 
-**Option A: With API key auto-detection (Recommended)**
+**UV Method (Recommended)**
 ```bash
 # Set your API key in environment (most secure)
 export ANTHROPIC_API_KEY=sk-ant-your-key-here
-python run_app.py
+uv run streamlit run app.py
 
 # Or pass API key via command line
-python run_app.py --api-key sk-ant-your-key-here
+uv run python run_app.py --api-key sk-ant-your-key-here
 
 # Or use different port/host
-python run_app.py --port 8502 --host 0.0.0.0
+uv run python run_app.py --port 8502 --host 0.0.0.0
 ```
 
-**Option B: Manual Streamlit command**
+**Traditional Method**
 ```bash
 # Basic startup (enter API key in UI)
-streamlit run app.py
+python run_app.py
 
 # With environment variable
 export ANTHROPIC_API_KEY=sk-ant-your-key-here
@@ -78,8 +98,20 @@ streamlit run app.py -- --api-key sk-ant-your-key-here
 Then open your browser to the URL shown (typically `http://localhost:8501`) and upload a chart image.
 
 ### 2. Manual Testing
-Test individual components:
 
+**UV Method**
+```bash
+# Test LLM analyzer
+uv run python test_llm_manual.py sample_data/your_chart.png
+
+# Test CV processor  
+uv run python test_cv_manual.py sample_data/your_chart.png
+
+# Test full integration
+uv run python test_integration.py sample_data/your_chart.png
+```
+
+**Traditional Method**
 ```bash
 # Test LLM analyzer
 python test_llm_manual.py sample_data/your_chart.png
@@ -92,6 +124,13 @@ python test_integration.py sample_data/your_chart.png
 ```
 
 ### 3. Run Unit Tests
+
+**UV Method**
+```bash
+uv run python run_tests.py
+```
+
+**Traditional Method**
 ```bash
 python run_tests.py
 ```
@@ -152,7 +191,9 @@ whisker-plot-licker/
 ├── test_cv_manual.py       # Manual CV testing  
 ├── test_integration.py     # End-to-end integration test
 ├── run_tests.py           # Test runner
-├── requirements.txt       # Python dependencies
+├── pyproject.toml         # Modern Python package config (UV)
+├── uv.lock               # Dependency lock file (UV)  
+├── requirements.txt       # Python dependencies (fallback)
 ├── CLAUDE.md             # Claude Code guidance
 └── README.md
 ```
@@ -160,6 +201,17 @@ whisker-plot-licker/
 ## 🧪 Testing
 
 ### Automated Tests
+
+**UV Method**
+```bash
+# Run all unit tests
+uv run python run_tests.py
+
+# Run specific test module
+uv run pytest tests/test_llm_analyzer.py -v
+```
+
+**Traditional Method**
 ```bash
 # Run all unit tests
 python run_tests.py
@@ -169,6 +221,17 @@ pytest tests/test_llm_analyzer.py -v
 ```
 
 ### Manual Testing
+
+**UV Method**
+```bash
+# Test with your own image
+uv run python test_integration.py path/to/your/chart.png
+
+# Test with synthetic image (if no real image available)
+uv run python test_integration.py
+```
+
+**Traditional Method**
 ```bash
 # Test with your own image
 python test_integration.py path/to/your/chart.png
@@ -256,6 +319,22 @@ df.to_csv("extracted_data.csv", index=False)
 
 The `run_app.py` script provides convenient startup options:
 
+**UV Method**
+```bash
+# Basic usage
+uv run python run_app.py
+
+# With API key
+uv run python run_app.py --api-key sk-ant-your-key-here
+
+# Custom port and host
+uv run python run_app.py --port 8502 --host 0.0.0.0
+
+# Help
+uv run python run_app.py --help
+```
+
+**Traditional Method**
 ```bash
 # Basic usage
 python run_app.py
@@ -302,10 +381,12 @@ Enable debug mode to save intermediate processing images:
 ## 🤝 Contributing
 
 1. Fork the repository
-2. Create a feature branch
-3. Add tests for new functionality
-4. Ensure all tests pass: `python run_tests.py`
-5. Submit a pull request
+2. Create a feature branch  
+3. Set up development environment: `uv sync --dev`
+4. Add tests for new functionality
+5. Ensure all tests pass: `uv run python run_tests.py`
+6. Run linting: `uv run ruff check .`
+7. Submit a pull request
 
 ## 📄 License
 

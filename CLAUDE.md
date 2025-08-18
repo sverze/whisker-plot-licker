@@ -8,28 +8,31 @@ Whisker Plot Data Extractor - An AI-powered tool that automatically extracts num
 
 ## Development Environment
 
-- Python virtual environment in `.venv/`
-- Activate with: `source .venv/bin/activate` (macOS/Linux) or `.venv\Scripts\activate` (Windows)
-- Install dependencies: `pip install -r requirements.txt`
+- Uses UV for fast Python package management
+- Python version specified in `.python-version` (3.11)
+- Install UV: `curl -LsSf https://astral.sh/uv/install.sh | sh` (macOS/Linux) or `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"` (Windows)
+- Setup project: `uv sync` (creates venv and installs all dependencies)
+- Alternative: Traditional setup with `pip install -r requirements.txt` if UV unavailable
 
 ## Key Commands
 
 ### Running the Application
-- **Streamlit Demo**: `streamlit run app.py`
+- **Streamlit Demo**: `uv run streamlit run app.py`
 - **Manual Tests**: 
-  - `python test_llm_manual.py <image_path>`
-  - `python test_cv_manual.py <image_path>` 
-  - `python test_integration.py <image_path>`
+  - `uv run python test_llm_manual.py <image_path>`
+  - `uv run python test_cv_manual.py <image_path>` 
+  - `uv run python test_integration.py <image_path>`
 
 ### Testing
-- **All Tests**: `python run_tests.py`
-- **Unit Tests**: `pytest tests/ -v`
-- **Integration Test**: `python test_integration.py`
+- **All Tests**: `uv run python run_tests.py`
+- **Unit Tests**: `uv run pytest tests/ -v`
+- **Integration Test**: `uv run python test_integration.py`
 
 ### Development Tools
-- **Lint**: Use `ruff check .` or `flake8 .` if configured
-- **Format**: Use `black .` if configured
-- **Type Check**: Use `mypy .` if configured
+- **Lint**: `uv run ruff check .`
+- **Format**: `uv run black .`
+- **Type Check**: `uv run mypy .`
+- **Install Dev Dependencies**: `uv sync --dev` (includes ruff, black, mypy)
 
 ## Architecture
 
@@ -81,4 +84,4 @@ Whisker Plot Data Extractor - An AI-powered tool that automatically extracts num
 - **No markers detected**: Check debug images, adjust color ranges
 - **Poor scale calibration**: Verify LLM axis detection, check chart boundaries
 - **API errors**: Verify API key, check rate limits, use mock fallback
-- **Import errors**: Ensure virtual environment is activated and dependencies installed
+- **Import errors**: Run `uv sync` to ensure dependencies are installed, or activate venv manually and use `pip install -r requirements.txt`
